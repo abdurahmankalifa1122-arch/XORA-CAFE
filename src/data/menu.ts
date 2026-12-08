@@ -76,7 +76,6 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceEtb: 120,
     image: IMG_HOT_COFFEE,
-    imageClassName: 'scale-[1.18] object-center',
   },
   {
     id: 'spanish-latte',
@@ -91,7 +90,6 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceEtb: 240,
     image: IMG_ICED_COFFEE,
-    imageClassName: 'scale-[1.15] object-bottom',
   },
 
   // HOT DRINKS
@@ -122,7 +120,7 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceEtb: 190,
     image: HERO_IMAGE,
-    imageClassName: 'scale-[1.35] object-bottom',
+    imageClassName: 'object-bottom',
   },
 
   // COLD DRINKS
@@ -153,7 +151,7 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceEtb: 180,
     image: IMG_FRESH_DRINKS,
-    imageClassName: 'scale-[1.38] object-[18%_55%]',
+    imageClassName: 'scale-[1.18] origin-[15%_60%]',
   },
   {
     id: 'strawberry-smoothie',
@@ -168,7 +166,7 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceEtb: 250,
     image: IMG_FRESH_DRINKS,
-    imageClassName: 'scale-[1.38] object-[84%_52%]',
+    imageClassName: 'scale-[1.18] origin-[85%_55%]',
   },
 
   // BREAKFAST
@@ -185,7 +183,7 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceEtb: 180,
     image: IMG_BREAKFAST_PASTRY,
-    imageClassName: 'scale-[1.42] object-[15%_52%]',
+    imageClassName: 'scale-[1.2] origin-[15%_55%]',
   },
   {
     id: 'classic-pancakes',
@@ -200,7 +198,7 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceEtb: 280,
     image: IMG_BREAKFAST_PASTRY,
-    imageClassName: 'scale-[1.35] object-[86%_62%]',
+    imageClassName: 'scale-[1.2] origin-[85%_65%]',
   },
   {
     id: 'special-breakfast-plate',
@@ -261,7 +259,7 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceEtb: 250,
     image: IMG_ARTISAN_DESSERTS,
-    imageClassName: 'scale-[1.6] object-[16%_62%]',
+    imageClassName: 'scale-[1.25] origin-[15%_65%]',
   },
   {
     id: 'classic-cheesecake',
@@ -276,7 +274,7 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceEtb: 300,
     image: IMG_ARTISAN_DESSERTS,
-    imageClassName: 'scale-[1.7] object-[50%_62%]',
+    imageClassName: 'scale-[1.28] origin-[50%_65%]',
   },
   {
     id: 'tiramisu',
@@ -291,6 +289,6 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceEtb: 320,
     image: IMG_ARTISAN_DESSERTS,
-    imageClassName: 'scale-[1.6] object-[85%_62%]',
+    imageClassName: 'scale-[1.25] origin-[85%_65%]',
   },
 ];

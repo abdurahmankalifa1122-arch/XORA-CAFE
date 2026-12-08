@@ -136,8 +136,8 @@ export function QRScannerModal({
       aria-labelledby="qr-scanner-title"
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm"
     >
-      <div className="w-full max-w-[520px] bg-white dark:bg-[#141414] rounded-t-3xl sm:rounded-3xl border border-black/10 dark:border-white/10 overflow-hidden max-h-[92vh] flex flex-col">
-        <div className="px-5 py-4 border-b border-black/8 dark:border-white/10 flex items-center justify-between gap-3">
+      <div className="w-full max-w-[520px] bg-white dark:bg-[#141414] rounded-t-3xl sm:rounded-3xl border border-black/10 dark:border-white/10 overflow-hidden max-h-[92dvh] pb-safe flex flex-col">
+        <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-black/8 dark:border-white/10 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-[#FF6B00]/12 text-[#FF6B00] flex items-center justify-center shrink-0">
               <QrCode className="w-5 h-5" />
@@ -145,11 +145,11 @@ export function QRScannerModal({
             <div className="min-w-0">
               <h2
                 id="qr-scanner-title"
-                className="text-base font-bold text-[#111111] dark:text-white truncate"
+                className="text-sm sm:text-base font-bold text-[#111111] dark:text-white truncate"
               >
                 {t.scanner.title}
               </h2>
-              <p className="text-xs text-[#666666] dark:text-[#A3A3A3] truncate">
+              <p className="text-[11px] sm:text-xs text-[#666666] dark:text-[#A3A3A3] truncate">
                 {t.scanner.subtitle}
               </p>
             </div>
@@ -164,7 +164,7 @@ export function QRScannerModal({
           </button>
         </div>
 
-        <div className="p-5 overflow-y-auto space-y-4">
+        <div className="p-4 sm:p-5 overflow-y-auto overscroll-contain space-y-4">
           {/* Camera Viewfinder */}
           <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#111111] flex items-center justify-center">
             <video
@@ -203,14 +203,14 @@ export function QRScannerModal({
             )}
 
             {cameraState === 'active' && (
-              <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center">
-                <div className="w-48 h-48 relative">
+              <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center p-3">
+                <div className="w-36 h-36 sm:w-48 sm:h-48 relative">
                   <span className="absolute top-0 left-0 w-7 h-7 border-t-4 border-l-4 border-[#FF6B00] rounded-tl-xl" />
                   <span className="absolute top-0 right-0 w-7 h-7 border-t-4 border-r-4 border-[#FF6B00] rounded-tr-xl" />
                   <span className="absolute bottom-0 left-0 w-7 h-7 border-b-4 border-l-4 border-[#FF6B00] rounded-bl-xl" />
                   <span className="absolute bottom-0 right-0 w-7 h-7 border-b-4 border-r-4 border-[#FF6B00] rounded-br-xl" />
                 </div>
-                <p className="mt-4 px-3 py-1.5 rounded-lg bg-black/65 text-white text-xs font-medium">
+                <p className="mt-2.5 sm:mt-4 px-3 py-1 rounded-lg bg-black/65 text-white text-[11px] sm:text-xs font-medium text-center">
                   {t.scanner.scanningActive}
                 </p>
               </div>

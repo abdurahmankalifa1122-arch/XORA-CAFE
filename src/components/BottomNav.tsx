@@ -29,7 +29,7 @@ export function BottomNav({
   return (
     <nav
       aria-label="Primary navigation"
-      className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[520px] z-40 bg-white/95 dark:bg-[#111111]/95 backdrop-blur-md border-t border-black/8 dark:border-white/10 pb-safe transition-colors"
+      className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[520px] z-40 bg-white/95 dark:bg-[#111111]/95 backdrop-blur-md border-t border-black/8 dark:border-white/10 pb-[env(safe-area-inset-bottom,0px)] transition-colors"
     >
       <div className="grid grid-cols-4 h-[60px] items-center">
         {items.map((item) => {
@@ -40,7 +40,7 @@ export function BottomNav({
               key={item.id}
               type="button"
               onClick={() => onSelectTab(item.id)}
-              className={`relative h-full flex flex-col items-center justify-center gap-1 transition-colors focus-visible:outline-2 focus-visible:outline-[#FF6B00] ${
+              className={`relative h-full min-w-0 px-1 flex flex-col items-center justify-center gap-1 transition-colors focus-visible:outline-2 focus-visible:outline-[#FF6B00] ${
                 isActive
                   ? 'text-[#FF6B00]'
                   : 'text-[#666666] dark:text-[#999999] hover:text-[#111111] dark:hover:text-white'
@@ -54,7 +54,7 @@ export function BottomNav({
                   </span>
                 )}
               </div>
-              <span className={`text-[11px] leading-none whitespace-nowrap ${isActive ? 'font-bold' : 'font-medium'}`}>
+              <span className={`text-[11px] leading-none truncate max-w-full ${isActive ? 'font-bold' : 'font-medium'}`}>
                 {item.label}
               </span>
             </button>

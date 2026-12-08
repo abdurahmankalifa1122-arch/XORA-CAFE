@@ -14,27 +14,27 @@ export function FeaturedSection({ language, onSelectCategory }: FeaturedSectionP
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   return (
-    <section className="px-4 pt-6 pb-2">
-      <div className="flex items-end justify-between gap-4 mb-3.5">
-        <div>
-          <h2 className="text-[20px] font-bold tracking-tight text-[#111111] dark:text-white leading-tight">
+    <section className="px-3 sm:px-4 pt-6 pb-2">
+      <div className="flex items-end justify-between gap-3 mb-3.5">
+        <div className="min-w-0">
+          <h2 className="text-[18px] sm:text-[20px] font-bold tracking-tight text-[#111111] dark:text-white leading-tight">
             {t.featured.heading}
           </h2>
-          <p className="text-[13px] text-[#666666] dark:text-[#A3A3A3] mt-0.5 leading-snug">
+          <p className="text-[12px] sm:text-[13px] text-[#666666] dark:text-[#A3A3A3] mt-0.5 leading-snug">
             {t.featured.subheading}
           </p>
         </div>
         <button
           type="button"
           onClick={() => onSelectCategory('all')}
-          className="text-xs font-bold text-[#FF6B00] hover:underline flex items-center gap-1 whitespace-nowrap shrink-0 py-1"
+          className="min-h-[40px] text-xs font-bold text-[#FF6B00] hover:underline flex items-center gap-1 whitespace-nowrap shrink-0 py-1"
         >
           <span>{t.featured.viewAll}</span>
-          <ArrowRight className="w-3.5 h-3.5" />
+          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
         </button>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
         {t.featured.items.map((item) => {
           const imgSrc = FEATURED_IMAGES[item.id];
           const hasError = failedImages[item.id];
@@ -62,8 +62,8 @@ export function FeaturedSection({ language, onSelectCategory }: FeaturedSectionP
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
 
-              <div className="absolute inset-x-0 bottom-0 p-3.5">
-                <p className="text-[15px] font-bold text-white leading-tight">
+              <div className="absolute inset-x-0 bottom-0 p-3 sm:p-3.5">
+                <p className="text-[14px] sm:text-[15px] font-bold text-white leading-tight">
                   {item.title}
                 </p>
                 <p className="text-[11px] text-white/80 font-medium mt-1 line-clamp-2 leading-snug">

@@ -222,7 +222,7 @@ export default function App() {
   return (
     <div className="min-h-screen w-full bg-[#F6F1EB] dark:bg-[#080808] transition-colors">
       {/* Centered Mobile-First App Shell (max-w-520px) */}
-      <div className="max-w-[520px] mx-auto min-h-screen bg-[#FFF8F1] dark:bg-[#111111] sm:border-x sm:border-black/8 dark:sm:border-white/10 relative shadow-none sm:shadow-2xl sm:shadow-black/5">
+      <div className="max-w-[520px] w-full mx-auto min-h-screen bg-[#FFF8F1] dark:bg-[#111111] sm:border-x sm:border-black/8 dark:sm:border-white/10 relative overflow-x-clip shadow-none sm:shadow-2xl sm:shadow-black/5">
         <Header
           language={language}
           onToggleLanguage={() => setLanguage((prev) => (prev === 'en' ? 'am' : 'en'))}
@@ -233,7 +233,7 @@ export default function App() {
           onGoHome={() => handleTabChange('home')}
         />
 
-        <main className="pt-[56px] pb-[84px] min-h-screen">
+        <main className="main-safe-area min-h-screen">
           <TableBanner
             language={language}
             tableNumber={tableNumber}
