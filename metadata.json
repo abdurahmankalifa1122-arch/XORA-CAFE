@@ -1,0 +1,6 @@
+{
+  "name": "XORA CAFE",
+  "description": "Premium mobile QR cafe digital menu and table ordering experience in English and Amharic.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
