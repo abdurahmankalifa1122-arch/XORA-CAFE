@@ -25,6 +25,7 @@ import {
   SubmittedOrder,
   Theme,
 } from './types';
+import { safeStorageGet, safeStorageSet } from './utils/storage';
 import { normalizeTableNumber } from './utils/tableParser';
 
 const STORAGE_KEYS = {
@@ -49,12 +50,12 @@ function getTableFromUrl(): string | null {
 
 export default function App() {
   const [language, setLanguage] = useState<Language>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.lang);
+    const saved = safeStorageGet(STORAGE_KEYS.lang);
     return saved === 'am' ? 'am' : 'en';
   });
 
   const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.theme);
+    const saved = safeStorageGet(STORAGE_KEYS.theme);
     return saved === 'dark' ? 'dark' : 'light';
   });
 
@@ -64,7 +65,7 @@ export default function App() {
 
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEYS.cart);
+      const raw = safeStorageGet(STORAGE_KEYS.cart);
       return raw ? (JSON.parse(raw) as CartItem[]) : [];
     } catch {
       return [];
@@ -73,7 +74,7 @@ export default function App() {
 
   const [orders, setOrders] = useState<SubmittedOrder[]>(() => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEYS.orders);
+      const raw = safeStorageGet(STORAGE_KEYS.orders);
       return raw ? (JSON.parse(raw) as SubmittedOrder[]) : [];
     } catch {
       return [];
@@ -82,7 +83,7 @@ export default function App() {
 
   const [orderConfig, setOrderConfig] = useState<CafeOrderConfig>(() => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEYS.config);
+      const raw = safeStorageGet(STORAGE_KEYS.config);
       return raw ? { ...DEFAULT_CONFIG, ...(JSON.parse(raw) as Partial<CafeOrderConfig>) } : DEFAULT_CONFIG;
     } catch {
       return DEFAULT_CONFIG;
@@ -101,26 +102,26 @@ export default function App() {
     } else {
       root.classList.remove('dark');
     }
-    localStorage.setItem(STORAGE_KEYS.theme, theme);
+    safeStorageSet(STORAGE_KEYS.theme, theme);
   }, [theme]);
 
   // Persist language
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.lang, language);
+    safeStorageSet(STORAGE_KEYS.lang, language);
     document.documentElement.lang = language === 'am' ? 'am' : 'en';
   }, [language]);
 
   // Persist cart, orders, config
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart));
+    safeStorageSet(STORAGE_KEYS.cart, JSON.stringify(cart));
   }, [cart]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
+    safeStorageSet(STORAGE_KEYS.orders, JSON.stringify(orders));
   }, [orders]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.config, JSON.stringify(orderConfig));
+    safeStorageSet(STORAGE_KEYS.config, JSON.stringify(orderConfig));
   }, [orderConfig]);
 
   // Listen to browser navigation / table query param changes
@@ -134,13 +135,17 @@ export default function App() {
 
   const applyTableAssignment = useCallback((nextTable: string | null) => {
     setTableNumber(nextTable);
-    const url = new URL(window.location.href);
-    if (nextTable) {
-      url.searchParams.set('table', nextTable);
-    } else {
-      url.searchParams.delete('table');
+    try {
+      const url = new URL(window.location.href);
+      if (nextTable) {
+        url.searchParams.set('table', nextTable);
+      } else {
+        url.searchParams.delete('table');
+      }
+      window.history.replaceState({}, '', url.toString());
+    } catch {
+      // Ignore history errors in sandboxed iframes
     }
-    window.history.replaceState({}, '', url.toString());
   }, []);
 
   const handleTableDetected = useCallback(
