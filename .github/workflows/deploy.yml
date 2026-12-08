@@ -24,25 +24,15 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Determine base path
-        id: base
-        run: |
-          REPO="${{ github.event.repository.name }}"
-          if [[ "$REPO" == *.github.io ]]; then
-            echo "path=/" >> "$GITHUB_OUTPUT"
-          else
-            echo "path=/$REPO/" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Build
         env:
           NODE_ENV: production
-          VITE_BASE_PATH: ${{ steps.base.outputs.path }}
+          VITE_BASE_PATH: ./
         run: npm run build
 
       - name: Setup Pages

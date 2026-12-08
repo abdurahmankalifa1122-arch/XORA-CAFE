@@ -66,7 +66,9 @@ export default function App() {
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const raw = safeStorageGet(STORAGE_KEYS.cart);
-      return raw ? (JSON.parse(raw) as CartItem[]) : [];
+      if (!raw) return [];
+      const parsed: unknown = JSON.parse(raw);
+      return Array.isArray(parsed) ? (parsed as CartItem[]) : [];
     } catch {
       return [];
     }
@@ -75,7 +77,9 @@ export default function App() {
   const [orders, setOrders] = useState<SubmittedOrder[]>(() => {
     try {
       const raw = safeStorageGet(STORAGE_KEYS.orders);
-      return raw ? (JSON.parse(raw) as SubmittedOrder[]) : [];
+      if (!raw) return [];
+      const parsed: unknown = JSON.parse(raw);
+      return Array.isArray(parsed) ? (parsed as SubmittedOrder[]) : [];
     } catch {
       return [];
     }
@@ -84,7 +88,12 @@ export default function App() {
   const [orderConfig, setOrderConfig] = useState<CafeOrderConfig>(() => {
     try {
       const raw = safeStorageGet(STORAGE_KEYS.config);
-      return raw ? { ...DEFAULT_CONFIG, ...(JSON.parse(raw) as Partial<CafeOrderConfig>) } : DEFAULT_CONFIG;
+      if (!raw) return DEFAULT_CONFIG;
+      const parsed: unknown = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        return { ...DEFAULT_CONFIG, ...(parsed as Partial<CafeOrderConfig>) };
+      }
+      return DEFAULT_CONFIG;
     } catch {
       return DEFAULT_CONFIG;
     }

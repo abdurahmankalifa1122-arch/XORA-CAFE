@@ -12,7 +12,7 @@ export default defineConfig(({command}) => {
   const rootDir = import.meta.dirname ?? process.cwd();
 
   return {
-    base: process.env.VITE_BASE_PATH || '/',
+    base: process.env.VITE_BASE_PATH || (command === 'build' ? './' : '/'),
     plugins: [
       react(),
       tailwindcss(),
